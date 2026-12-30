@@ -1,0 +1,220 @@
+@font-face{font-family:Anton;src:url(assets/anton.ttf);font-display:swap}
+@font-face{font-family:Inter;src:url(assets/GrgcKwrN6d3Uz8EwcLHZxwEfC4.woff2);font-display:swap}
+@font-face{font-family:Inter;src:url(assets/syRNPWzAMIrcJ3wIlPIP43KjQs.woff2);font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+:root{--orange:#ff781e;--black:#0b0b0c;--line:#dddcd8;--gray:#58595d;--paper:#f7f6f3}
+body{font:16px/1.6 Inter,Arial,sans-serif;color:var(--black);margin:0;background:white;min-height:100svh;display:flex;flex-direction:column}
+main{flex:1}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{padding:0;background:none;border:none;cursor:pointer}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0;transition:transform .25s}
+img{display:block;max-width:100%}
+.wrap{width:min(87%,1320px);margin:auto}
+.bar,.brand,nav,.btn,.tag,.shortcuts a,.textlink,footer .wrap,footer a,.toolbar,#albums,dialog button{display:flex;align-items:center}
+h1,h2,.brand{font:400 36px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0}
+h1, .brand span{transform:skewX(-7deg);transform-origin:left bottom}
+:focus-visible{outline:3px solid #2488ff;outline-offset:4px}
+.skip{position:fixed;z-index:90;top:-80px;padding:10px;background:white}
+.skip:focus{top:0}
+header,footer{color:white;background:var(--black)}
+header{top:0;z-index:10}
+.bar,footer .wrap,.toolbar{justify-content:space-between;gap:24px}
+.brand{font-size:25px;letter-spacing:.6px;gap:8px;line-height:1}
+.brand img{width:62px;margin-left:-7px}
+.brand small{display:block;color:var(--orange);font:700 10px/1 Inter;letter-spacing:1.45px;margin-top:6px}
+.btn{width:max-content;max-width:100%;justify-content:center;gap:12px;min-height:54px;border-radius:7px;background:var(--orange);color:#100e0c;padding:12px 24px;font-size:15px;font-weight:700;transition:background .25s,transform .25s,color .25s}
+.btn:hover{background:#ff9347;transform:translateY(-3px)}
+#toggle{display:none}
+.tag{gap:13px;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;line-height:1.4}
+h1{font-size:clamp(76px,8.5vw,136px);line-height:1.01;letter-spacing:-.015em;margin:26px 0 34px;width:fit-content}
+.shortcuts{border-bottom:1px solid var(--line);background:var(--paper)}
+.shortcuts .wrap{display:grid;grid-template-columns:1fr 1.2fr 1fr;padding:40px 0}
+.shortcuts a{gap:20px;padding:9px 3.1vw;border-left:1px solid #d2d1ce}
+.shortcuts a:first-child{padding-left:0;border:none}
+.shortcuts a:last-child{padding-right:0}
+.shortcuts svg:first-child{width:38px;height:38px;stroke-width:1.6;color:#ed650b}
+.shortcuts svg:last-child{margin-left:auto;width:22px;height:22px}
+.shortcuts h2{font-size:clamp(22px,1.95vw,32px);margin-bottom:6px}
+.shortcuts span{color:var(--gray);font-size:14px}
+.shortcuts a:hover h2,footer a:hover{color:#dc5700}
+.support,.parentgrid,.coaches{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;padding-block:90px}
+.portrait{overflow:hidden;border-radius:12px}
+.portrait img{width:100%;transition:transform .8s}
+.portrait:hover img,#photos button:hover img{transform:scale(1.045)}
+.support h2,.coaches h2{margin-top:18px;font-size:clamp(36px,3.5vw,56px)}
+p,#result{color:var(--gray)}
+strong{color:var(--black)}
+.textlink{gap:9px;font-weight:bold;width:fit-content;border-bottom:2px solid var(--orange);padding:4px 0;max-width:100%}
+footer .wrap{padding:20px 0;font-size:13px;color:#bbb}
+footer a{gap:8px;color:white}
+.interior{padding-block:44px 72px}
+.toolbar{margin-bottom:24px}
+iframe{width:100%;height:680px;border:1px solid var(--line);border-radius:12px;margin-bottom:20px}
+input,select,#albums button{border:1px solid #c7c6c1;border-radius:7px;padding:12px 18px;background:white;min-width:0}
+input{flex:1}
+select{cursor:pointer}
+#roster h2{font-size:28px;display:flex;align-items:center;gap:14px;margin:32px 0 14px}
+#roster span{font:14px Inter;text-transform:none;color:var(--gray)}
+#roster ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;padding:0}
+#roster li{padding:16px;background:var(--paper);border-radius:6px}
+#roster a,.parentgrid a:not(.btn):not(.textlink){text-decoration:underline;text-underline-offset:4px;text-decoration-color:#d65b06}
+.parentgrid,.coaches{align-items:start;padding:0}
+.parentgrid{grid-template-columns:1fr 1.8fr}
+aside,article{padding:clamp(24px,3vw,52px);border-radius:12px;background:var(--paper)}
+aside img{width:178px;margin-top:25px}
+li{padding:6px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:18px 0;font-weight:bold}
+summary::marker{color:#db6104}
+summary:hover,.parentgrid a:not(.btn):hover{color:#b44700}
+details+h2{margin-top:54px}
+details+.textlink,article .textlink{margin-top:28px}
+#albums{flex-wrap:wrap;gap:10px;margin-bottom:40px}
+#albums button{font-size:14px}
+#albums button[aria-pressed=true]{background:var(--black);color:white}
+#albums button:hover{border-color:var(--orange)}
+#photos{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+#photos button{aspect-ratio:1;overflow:hidden;border-radius:8px}
+#photos img{object-fit:cover;width:100%;height:100%;transition:transform .45s}
+dialog{padding:0;border:none;background:#090909;color:white;width:100%;max-width:100%;height:100dvh;max-height:100dvh}
+body:has(dialog[open]){overflow:hidden}
+dialog img{width:100%;height:100%;object-fit:contain;padding:62px 7%}
+dialog button,dialog span{position:absolute;top:calc(50% - 22px);background:#111b}
+dialog button:first-child{top:12px;right:16px}
+dialog button:nth-of-type(2){left:16px}
+dialog button:last-of-type{right:16px}
+dialog span{bottom:18px;top:auto;left:50%;transform:translateX(-50%)}
+@keyframes rise{from{opacity:0;translate:0 20px}}
+@media(prefers-reduced-motion:no-preference){
+.reveal{transition:opacity .65s,translate .65s}
+.reveal.pending{opacity:0;translate:0 26px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:1100px){
+.wrap{width:91%}
+.shortcuts a{padding-inline:2vw;gap:14px}
+.shortcuts span{font-size:13px}
+.shortcuts svg:first-child{width:30px}
+}
+@media(max-width:920px){
+#toggle{display:grid;place-items:center;width:45px;height:45px}
+#toggle svg{width:26px;height:26px}
+#toggle[aria-expanded=false] svg:last-child,#toggle[aria-expanded=true] svg:first-child,nav{display:none}
+#toggle[aria-expanded=true]+nav{display:flex;animation:rise .25s}
+nav{position:absolute;left:0;top:100%;width:100%;padding:10px;background:var(--black);flex-direction:column;align-items:start;gap:8px;max-height:calc(100svh - 90px);overflow:auto}
+nav a{width:100%}
+.shortcuts a{gap:8px}
+.shortcuts svg:last-child{display:none}
+.shortcuts span{font-size:12px}
+.shortcuts h2{font-size:20px}
+.tag{font-size:10px;letter-spacing:1.3px;gap:10px}
+.support{gap:4%}
+#photos{grid-template-columns:repeat(3,1fr)}
+.coaches,.parentgrid{gap:20px}
+.parentgrid{grid-template-columns:1fr 1.4fr}
+}
+@media(max-width:740px){
+.wrap{width:89%}
+.brand img{width:52px}
+.brand{font-size:22px}
+.brand small{font-size:9px;letter-spacing:1.1px}
+.tag{font-size:clamp(8px,2.3vw,11px);letter-spacing:1.1px;gap:8px}
+.shortcuts .wrap,.support,.coaches,.parentgrid{display:flex;flex-direction:column;align-items:stretch;gap:24px}
+.shortcuts .wrap{padding:8px 0;gap:0}
+.shortcuts a{border-left:0;border-top:1px solid var(--line);padding:22px 0;gap:18px}
+.shortcuts svg:last-child{display:block}
+.shortcuts span{font-size:14px}
+.shortcuts h2{font-size:23px;margin:0 0 2px}
+.support,.interior{padding-block:40px 52px}
+footer .wrap{flex-wrap:wrap;gap:18px}
+footer .wrap div{order:3;width:100%}
+footer a:not(.brand){font-size:12px}
+.toolbar{flex-wrap:wrap;gap:12px}
+.toolbar p{margin:0 0 8px}
+input,select{padding:10px;max-width:100%}
+iframe{height:500px}
+#roster ul,#photos,#albums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#roster li{padding:12px;font-size:14px;overflow-wrap:anywhere}
+#albums button{padding:10px 6px;font-size:13px}
+dialog img{padding-inline:0}
+dialog button:not(:first-child){top:auto;bottom:12px}
+}
+@media(max-width:740px){
+  .tag{font-size:clamp(9px,2.55vw,12px);letter-spacing:.85px}
+}
+
+@font-face{font-family:Cardinals;src:url(assets/31EWWkI2cSXmAvPAZGvi7Ym9fd4.woff2);font-display:swap}
+header{position:fixed;width:100%;background:none;border:0;pointer-events:none}
+.bar{position:relative;pointer-events:auto;background:#101010e8;backdrop-filter:blur(16px);border-radius:50px;margin-top:min(2.6vw,38px);width:max-content;padding:5px 16px 5px 8px;height:auto;gap:8px;box-shadow:0 3px 14px #0002}
+header .brand img{width:41px;margin:0}
+header .brand span{display:none}
+nav{gap:5px}
+nav a{display:flex;align-items:center;gap:7px;padding:9px 14px;font-weight:700;font-size:14px;color:white;border-radius:30px;transition:background .2s}
+nav a svg{width:16px;height:16px;stroke:none}
+nav a[aria-current],nav a:hover{background:#ffffff20}
+.gym{isolation:isolate;position:relative;overflow:hidden;height:62.5vw;background:#8b867d}
+.gym img{width:100%;position:absolute;inset:0;height:100%;object-fit:cover;object-position:center bottom}
+.gym .players{object-fit:fill;width:111%;left:-6%}
+.gym h1{position:absolute;top:9.1vw;left:0;text-align:center;width:100%;margin:0;transform:none;font:400 6.15vw/.98 Cardinals,Impact,sans-serif;color:#ffa32e;letter-spacing:0;-webkit-text-stroke:.29vw #1b1209;paint-order:stroke fill;text-shadow:0 .18vw .1vw #0008}
+@keyframes team-in{from{opacity:0;transform:translateY(100px)}to{opacity:1;transform:translateY(0)}}
+@keyframes title-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:no-preference){
+.gym .players{animation:team-in 1s cubic-bezier(.44,0,.56,1) backwards}
+.gym h1{animation:title-in .3s cubic-bezier(.44,0,.56,1) 1.5s backwards}
+}
+.banner{position:relative;isolation:isolate;overflow:hidden;color:white;background:#191919}
+.banner:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0003,#0009),var(--scene) center 45%/cover}
+body:has(#roster){--scene:url(assets/EIngCCXu2JKFdIkRXrvuCbLfbg.jpg)}
+body:has(#photos){--scene:url(assets/gallery-00.jpg)}
+body:has(iframe){--scene:url(assets/gallery-28.jpg)}
+body:has(.coaches){--scene:url(assets/gallery-42.jpg)}
+body:has(.parentgrid){--scene:url(assets/gallery-01.jpg)}
+.shortcuts .wrap{padding:30px 0}
+.shortcuts h2,.support h2{font:700 clamp(20px,1.6vw,26px)/1.25 Inter,sans-serif;text-transform:none;letter-spacing:-.04em}
+.support h2{font-size:clamp(32px,3vw,50px)}
+@media(max-width:1100px) and (min-width:921px){nav a{padding:8px 10px}}
+@media(max-width:920px){
+.bar{width:91%;padding:2px 10px;border-radius:14px;margin-top:16px}
+header .brand span{display:block;font-size:18px}
+header .brand small{font-size:8px;margin-top:4px}
+nav{border-radius:14px;top:calc(100% + 6px)}
+nav a{font-size:16px;padding:10px 14px;border-radius:9px}
+.gym h1{top:10vw;font-size:5.6vw}
+}
+@media(max-width:740px){
+.gym{height:max(89vw,365px)}
+.gym h1{top:max(13vw,82px);font-size:8.1vw;-webkit-text-stroke-width:.45vw}
+.gym .players{height:64vw;top:auto;bottom:calc(23% - 15vw);width:114%;left:-7.65%}
+.shortcuts .wrap{padding:6px 0}
+}
+@media(max-width:500px){
+.gym{height:max(110vw,390px)}
+.gym h1{top:23%;font-size:10.2vw}
+}
+.gym .players{max-width:none}
+@media(min-width:1100px){.gym h1{top:8.65vw;font-size:5.95vw}}
+@media(prefers-reduced-motion:reduce){#toggle[aria-expanded=true]+nav{animation:none}}
+
+html{scroll-padding-top:110px}
+.banner .wrap{padding:clamp(116px,10vw,150px) 0 clamp(34px,3.6vw,60px)}
+.banner h1{width:100%;text-align:center;margin:0;transform:none;font:400 clamp(46px,5.4vw,82px)/1.1 Cardinals,Impact,sans-serif;letter-spacing:0;text-shadow:0 2px 8px #0007}
+.interior h2{font:700 clamp(23px,2.1vw,32px)/1.25 Inter,sans-serif;text-transform:none;letter-spacing:-.035em}
+.coaches{gap:24px}
+.coaches h2{margin-top:10px}
+.coaches .tag{color:var(--gray);font-size:12px;letter-spacing:1.2px}
+#roster h2{font-size:23px}
+#roster li{padding:13px 16px}
+#albums{margin-bottom:32px}
+.textlink:hover{color:#a64200}
+#nav a[aria-current] svg{filter:brightness(0) saturate(100%) invert(67%) sepia(97%) saturate(1973%) hue-rotate(333deg) brightness(101%)}
+@media(max-width:740px){
+.banner .wrap{padding:102px 0 32px}
+.banner h1{font-size:min(9.8vw,54px)}
+.interior{padding-block:30px 48px}
+.parentgrid aside img{width:134px}
+.coaches{gap:16px}
+.coaches .textlink{margin-top:15px;font-size:clamp(13px,4vw,16px)}
+#roster li{padding:12px}
+footer .wrap{justify-content:center;gap:14px 24px;text-align:center}
+}
